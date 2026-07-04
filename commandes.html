@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Gestion Commandes — DL Sion Store.ci Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/gestion-commande.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="logo-text">DL Sion<span>Store.ci</span></div>
+            <div class="logo-sub">Administration</div>
+          </div>
+          <button
+            class="sidebar-close"
+            id="sidebarClose"
+            onclick="closeMobileMenu()"
+          >
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Principal</div>
+          <a href="dashboard.html" class="nav-link"
+            ><i class="ti ti-dashboard"></i> Tableau de bord</a
+          >
+          <a href="commandes.html" class="nav-link active"
+            ><i class="ti ti-shopping-cart"></i> Commandes</a
+          >
+          <a href="gestion-catalogue.html" class="nav-link"
+            ><i class="ti ti-packages"></i> Catalogue</a
+          >
+          <div class="nav-section">Gestion</div>
+          <a href="clients.html" class="nav-link"
+            ><i class="ti ti-users"></i> Clients</a
+          >
+          <a href="marques.html" class="nav-link"
+            ><i class="ti ti-certificate"></i> Marques</a
+          >
+          <a href="avis.html" class="nav-link"
+            ><i class="ti ti-star"></i> Avis</a
+          >
+          <a href="comptes.html" class="nav-link"
+            ><i class="ti ti-user-shield"></i> Comptes admin</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div>
+              <div class="user-name" id="userName">Administrateur</div>
+              <div class="user-role" id="userRole">admin</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SIDEBAR OVERLAY -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeMobileMenu()"
+      ></div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <!-- TOPBAR (fixe) -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              onclick="toggleMobileMenu()"
+            >
+              <i class="ti ti-menu-2"></i>
+            </button>
+            <div class="topbar-title">
+              <i class="ti ti-shopping-cart"></i> Gestion des Commandes
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="btn btn-ghost btn-sm btn-actualiser"
+              onclick="refreshAll()"
+            >
+              <i class="ti ti-refresh"></i> Actualiser
+            </button>
+            <a href="../index.html" class="btn btn-ghost btn-sm" target="_blank"
+              ><i class="ti ti-external-link"></i> boutique</a
+            >
+          </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+          <!-- TOOLBAR -->
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="ti ti-search"></i>
+              <input
+                type="text"
+                placeholder="N° commande, client, téléphone…"
+                id="searchOrders"
+                oninput="filterOrders()"
+              />
+            </div>
+            <select
+              class="filter-select"
+              id="filterStatus"
+              onchange="filterOrders()"
+            >
+              <option value="">Tous les statuts</option>
+              <option value="nouvelle">Nouvelles</option>
+              <option value="confirmee">Confirmées</option>
+              <option value="en_preparation">En préparation</option>
+              <option value="en_livraison">En livraison</option>
+              <option value="livree">Livrées</option>
+              <option value="annulee">Annulées</option>
+            </select>
+            <select
+              class="filter-select"
+              id="filterPeriod"
+              onchange="filterOrders()"
+            >
+              <option value="">Toute période</option>
+              <option value="today">Aujourd'hui</option>
+              <option value="week">Cette semaine</option>
+              <option value="month">Ce mois</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportCSV()">
+              <i class="ti ti-download"></i> Exporter CSV
+            </button>
+            <div class="view-toggle">
+              <button
+                class="view-btn active"
+                id="viewTableBtn"
+                onclick="setView('table')"
+                title="Vue tableau"
+              >
+                <i class="ti ti-table"></i>
+              </button>
+              <button
+                class="view-btn"
+                id="viewCardsBtn"
+                onclick="setView('cards')"
+                title="Vue cartes"
+              >
+                <i class="ti ti-grid-dots"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STATS -->
+          <div class="stats-row" id="statsRow">
+            <div class="stat-card nouvelle">
+              <div class="stat-icon"><i class="ti ti-bell"></i></div>
+              <div>
+                <div class="stat-num" id="stat-nouvelle">—</div>
+                <div class="stat-label">Nouvelles</div>
+              </div>
+            </div>
+            <div class="stat-card confirmee">
+              <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
+              <div>
+                <div class="stat-num" id="stat-confirmee">—</div>
+                <div class="stat-label">Confirmées</div>
+              </div>
+            </div>
+            <div class="stat-card en_preparation">
+              <div class="stat-icon"><i class="ti ti-package"></i></div>
+              <div>
+                <div class="stat-num" id="stat-en_preparation">—</div>
+                <div class="stat-label">En préparation</div>
+              </div>
+            </div>
+            <div class="stat-card en_livraison">
+              <div class="stat-icon"><i class="ti ti-truck"></i></div>
+              <div>
+                <div class="stat-num" id="stat-en_livraison">—</div>
+                <div class="stat-label">En livraison</div>
+              </div>
+            </div>
+
+            <div class="stat-card livree">
+              <div class="stat-icon">
+                <i class="ti ti-circle-check"></i>
+              </div>
+              <div>
+                <div class="stat-num" id="stat-livree">—</div>
+                <div class="stat-label">Livrées</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ VUE TABLEAU ═══ -->
+          <div class="table-wrap view-container" id="tableView">
+            <div class="loading-overlay" id="loadingOrders">
+              <div class="spinner"></div>
+            </div>
+            <div class="table-header">
+              <span class="table-title">Liste des commandes</span>
+              <span class="table-count" id="countOrders">0 commande</span>
+            </div>
+            <div style="overflow-x: auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N° Commande</th>
+                    <th>Client</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                    <th style="width: 90px; text-align: right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+            <div class="table-pagination">
+              <span class="page-info" id="pageInfoOrders"></span>
+              <div class="page-btns" id="pageBtnsOrders"></div>
+            </div>
+          </div>
+
+          <!-- ═══ VUE CARTES ═══ -->
+          <div
+            class="cards-view view-container"
+            id="cardsView"
+            style="display: none"
+          >
+            <div class="orders-grid" id="ordersGrid">
+              <div class="loading-overlay" id="loadingOrdersCards">
+                <div class="spinner"></div>
+              </div>
+            </div>
+            <div class="cards-pagination">
+              <span class="page-info" id="pageInfoOrdersCards"></span>
+              <div class="page-btns" id="pageBtnsOrdersCards"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DÉTAIL COMMANDE -->
+    <div class="modal-overlay" id="modalOrder">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i class="ti ti-receipt"></i
+            ><span id="modalOrderTitle">Commande CMD-…</span>
+          </div>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-block-title">
+                <i class="ti ti-user"></i> Client
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Nom</span
+                ><span class="detail-value" id="dNom">—</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Téléphone</span
+                ><span class="detail-value" id="dPhone">—</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Email</span
+                ><span class="detail-value" id="dEmail">—</span>
+              </div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-block-title">
+                <i class="ti ti-truck-delivery"></i> Livraison
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Adresse</span
+                ><span class="detail-value" id="dAddress">—</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Commentaire</span
+                ><span class="detail-value" id="dComment">—</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Date commande</span
+                ><span class="detail-value" id="dDate">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" style="margin-bottom: 16px">
+            <div class="detail-block-title">
+              <i class="ti ti-package"></i> Articles commandés
+            </div>
+            <div class="order-items-list" id="dItems"></div>
+            <div class="order-total-block">
+              <span class="order-total-label">Total commande</span>
+              <span class="order-total-amount" id="dTotal"
+                >0 <span>F CFA</span></span
+              >
+            </div>
+          </div>
+
+          <div class="detail-block" style="margin-bottom: 0">
+            <div class="detail-block-title">
+              <i class="ti ti-history"></i> Historique des statuts
+            </div>
+            <div class="history-list" id="dHistory"></div>
+          </div>
+
+          <div class="status-change-block">
+            <div class="status-change-title">Changer le statut</div>
+            <div class="status-change-row">
+              <select class="status-select" id="newStatusSelect">
+                <option value="nouvelle">Nouvelle</option>
+                <option value="confirmee">Confirmée</option>
+                <option value="en_preparation">En préparation</option>
+                <option value="en_livraison">En livraison</option>
+                <option value="livree">Livrée</option>
+                <option value="annulee">Annulée</option>
+              </select>
+              <button
+                class="btn-status-update"
+                id="btnUpdateStatus"
+                onclick="updateOrderStatus()"
+              >
+                <i class="ti ti-refresh"></i> Mettre à jour
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal()">Fermer</button>
+          <a
+            href="#"
+            class="btn btn-ghost btn-sm"
+            id="btnWaClient"
+            target="_blank"
+            ><i class="ti ti-brand-whatsapp"></i> Contacter le client</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODAL CONFIRMATION SUPPRESSION ══ -->
+    <div class="modal-overlay" id="modalConfirm">
+      <div class="modal confirm-modal">
+        <div class="modal-body" style="padding: 28px 24px">
+          <div class="confirm-icon">
+            <i class="ti ti-trash" id="confirmIcon"></i>
+          </div>
+          <div class="confirm-text">
+            <div class="confirm-title" id="confirmTitle">
+              Confirmer la suppression
+            </div>
+            <div class="confirm-desc" id="confirmDesc">
+              Cette action est irréversible.
+            </div>
+          </div>
+          <div class="confirm-warning" id="confirmWarning">
+            <i class="ti ti-alert-triangle"></i>
+            <span id="confirmWarningText"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-ghost"
+            onclick="
+              document.getElementById('modalConfirm').classList.remove('open');
+              pendingDeleteOrder = null;
+            "
+          >
+            Annuler
+          </button>
+          <button class="btn btn-danger" id="btnConfirmDelete">
+            <i class="ti ti-trash"></i> Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/commandes.js"></script>
+  </body>
+</html>

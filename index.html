@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>DL Sion Store.ci — Connexion</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="auth-wrap">
+      <!-- LEFT — BRANDING -->
+      <div class="auth-left">
+        <div class="brand">
+          <div class="brand-icon"><i class="fas fa-store"></i></div>
+          <div>
+            <span class="brand-name">DL Sion Store.ci</span>
+            <div class="brand-sub">N°1 Achat en ligne Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="auth-hero">
+          <h2>La référence e-commerce<br />en Côte d'Ivoire 🇨🇮</h2>
+          <p>
+            Découvrez des milliers de produits, paiement sécurisé, livraison
+            rapide et service client dédié 7j/7.
+          </p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <i class="fas fa-check"></i>Livraison à domicile et en point
+              relais
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check"></i>Paiement sécurisé (Mobile Money,
+              Carte)
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check"></i>Service client réactif 7j/7
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check"></i>Programme fidélité exclusif
+            </div>
+          </div>
+        </div>
+        <div class="auth-footer-txt">
+          © 2025 DL Sion Store.ci — Le meilleur du shopping en ligne
+        </div>
+      </div>
+
+      <!-- RIGHT — FORM -->
+      <div class="auth-right">
+        <!-- TABS -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchMode('login')">
+            Se connecter
+          </button>
+          <button class="auth-tab" id="tab-register" onclick="switchMode('register')">
+            Créer un compte
+          </button>
+        </div>
+
+        <!-- ═══ LOGIN ═══ -->
+        <div class="auth-panel active" id="panel-login">
+          <div>
+            <div class="auth-title">Bon retour 👋</div>
+            <div class="auth-subtitle">
+              Connectez-vous à votre compte DL Sion Store
+            </div>
+          </div>
+
+          <div id="login-msg" class="msg"></div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="login-email">Email</label>
+            <input
+              class="fi"
+              type="email"
+              id="login-email"
+              placeholder="exemple@email.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="login-pass">Mot de passe</label>
+            <div class="fi-pass">
+              <input
+                class="fi"
+                type="password"
+                id="login-pass"
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+              <button class="eye" type="button" onclick="togglePass('login-pass', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="forgot" onclick="showForgot()" type="button">
+            Mot de passe oublié ?
+          </button>
+
+          <button class="btn-submit" id="login-btn" onclick="doLogin()">
+            <i class="fas fa-arrow-right-to-bracket"></i>Se connecter
+          </button>
+
+          <div class="divider">ou</div>
+
+          <button class="btn-magic" onclick="doMagicLink()">
+            <i class="fas fa-envelope"></i>Connexion par lien magique
+          </button>
+        </div>
+
+        <!-- ═══ REGISTER ═══ -->
+        <div class="auth-panel" id="panel-register">
+          <div>
+            <div class="auth-title">Créer un compte</div>
+            <div class="auth-subtitle">
+              Rejoignez la meilleure plateforme de shopping en Côte d'Ivoire
+            </div>
+          </div>
+
+          <div id="register-msg" class="msg"></div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="reg-name"
+              >Nom complet <span style="color: var(--primary)">*</span></label
+            >
+            <input class="fi" type="text" id="reg-name" placeholder="Votre nom complet" />
+          </div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="reg-email"
+              >Email <span style="color: var(--primary)">*</span></label
+            >
+            <input
+              class="fi"
+              type="email"
+              id="reg-email"
+              placeholder="exemple@email.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="reg-pass"
+              >Mot de passe <span style="color: var(--primary)">*</span></label
+            >
+            <div class="fi-pass">
+              <input
+                class="fi"
+                type="password"
+                id="reg-pass"
+                placeholder="Min. 8 caractères"
+                oninput="checkStrength(this.value)"
+                autocomplete="new-password"
+              />
+              <button class="eye" type="button" onclick="togglePass('reg-pass', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="strength-wrap" id="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <div class="strength-hint" id="strength-hint"></div>
+          </div>
+
+          <div class="fi-g">
+            <label class="fi-lbl" for="reg-pass2"
+              >Confirmer le mot de passe
+              <span style="color: var(--primary)">*</span></label
+            >
+            <div class="fi-pass">
+              <input
+                class="fi"
+                type="password"
+                id="reg-pass2"
+                placeholder="Répéter le mot de passe"
+                autocomplete="new-password"
+              />
+              <button class="eye" type="button" onclick="togglePass('reg-pass2', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-submit" id="register-btn" onclick="doRegister()">
+            <i class="fas fa-user-plus"></i>Créer mon compte
+          </button>
+
+          <div class="terms">
+            En créant un compte, vous acceptez nos
+            <a href="#">Conditions Générales d'Utilisation</a> et notre
+            <a href="#">Politique de confidentialité</a>.
+          </div>
+        </div>
+
+        <!-- ═══ FORGOT PASSWORD ═══ -->
+        <div class="auth-panel" id="panel-forgot">
+          <div>
+            <div class="auth-title">Mot de passe oublié ?</div>
+            <div class="auth-subtitle">
+              Entrez votre email, vous recevrez un lien pour réinitialiser votre
+              mot de passe.
+            </div>
+          </div>
+          <div id="forgot-msg" class="msg"></div>
+          <div class="fi-g">
+            <label class="fi-lbl" for="forgot-email">Email</label>
+            <input class="fi" type="email" id="forgot-email" placeholder="exemple@email.com" />
+          </div>
+          <button class="btn-submit" onclick="doForgot()">
+            <i class="fas fa-paper-plane"></i>Envoyer le lien
+          </button>
+          <button
+            class="forgot"
+            onclick="switchMode('login')"
+            type="button"
+            style="align-self: center; margin-top: 0.5rem"
+          >
+            ← Retour à la connexion
+          </button>
+        </div>
+
+        <!-- ═══ RESET PASSWORD ═══ -->
+        <div class="auth-panel" id="panel-reset">
+          <div>
+            <div class="auth-title">Nouveau mot de passe</div>
+            <div class="auth-subtitle">
+              Choisissez un nouveau mot de passe sécurisé.
+            </div>
+          </div>
+          <div id="reset-msg" class="msg"></div>
+          <div class="fi-g">
+            <label class="fi-lbl">Nouveau mot de passe</label>
+            <div class="fi-pass">
+              <input
+                class="fi"
+                type="password"
+                id="reset-pass"
+                placeholder="Min. 8 caractères"
+                oninput="checkStrength(this.value)"
+              />
+              <button class="eye" type="button" onclick="togglePass('reset-pass', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="strength-wrap" id="strength-bar2">
+              <div class="strength-fill" id="strength-fill2"></div>
+            </div>
+          </div>
+          <button class="btn-submit" onclick="doReset()">
+            <i class="fas fa-key"></i>Mettre à jour le mot de passe
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

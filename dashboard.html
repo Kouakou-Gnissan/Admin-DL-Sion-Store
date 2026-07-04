@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Tableau de bord — DL Sion Store.ci Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="logo-text">DL Sion<span>Store.ci</span></div>
+            <div class="logo-sub">Administration</div>
+          </div>
+          <button
+            class="sidebar-close"
+            id="sidebarClose"
+            onclick="closeMobileMenu()"
+          >
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Principal</div>
+          <a href="dashboard.html" class="nav-link active"
+            ><i class="ti ti-dashboard"></i> Tableau de bord</a
+          >
+          <a href="commandes.html" class="nav-link"
+            ><i class="ti ti-shopping-cart"></i> Commandes</a
+          >
+          <a href="gestion-catalogue.html" class="nav-link"
+            ><i class="ti ti-packages"></i> Catalogue</a
+          >
+          <div class="nav-section">Gestion</div>
+          <a href="clients.html" class="nav-link"
+            ><i class="ti ti-users"></i> Clients</a
+          >
+          <a href="marques.html" class="nav-link"
+            ><i class="ti ti-certificate"></i> Marques</a
+          >
+          <a href="avis.html" class="nav-link"
+            ><i class="ti ti-star"></i> Avis</a
+          >
+          <a href="comptes.html" class="nav-link"
+            ><i class="ti ti-user-shield"></i> Comptes admin</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div>
+              <div class="user-name" id="userName">Administrateur</div>
+              <div class="user-role" id="userRole">admin</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SIDEBAR OVERLAY -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeMobileMenu()"
+      ></div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <!-- TOPBAR (fixe) -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              onclick="toggleMobileMenu()"
+            >
+              <i class="ti ti-menu-2"></i>
+            </button>
+            <div class="topbar-title">
+              <i class="ti ti-dashboard"></i> Tableau de bord
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span class="topbar-date"
+              ><i class="ti ti-calendar"></i
+              ><span id="topbarDate">—</span></span
+            >
+            <button
+              class="btn btn-ghost btn-sm btn-actualiser"
+              onclick="refreshAll()"
+            >
+              <i class="ti ti-refresh"></i> Actualiser
+            </button>
+            <a href="../index.html" class="btn btn-ghost btn-sm" target="_blank"
+              ><i class="ti ti-external-link"></i> boutique</a
+            >
+          </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+          <!-- BIENVENUE -->
+          <div class="welcome-bar">
+            <div class="welcome-text">
+              <h2 id="welcomeMsg">Bonjour 👋</h2>
+              <p>
+                Voici un résumé de l'activité de votre boutique aujourd'hui.
+              </p>
+            </div>
+            <div class="welcome-badge">
+              <i class="ti ti-bolt" style="font-size: 12px"></i> Tableau de bord
+              en temps réel
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="kpi-row">
+            <div class="kpi-card ca">
+              <div class="kpi-top">
+                <div class="kpi-icon"><i class="ti ti-coins"></i></div>
+                <div class="kpi-trend neutral" id="trendCA">— %</div>
+              </div>
+              <div class="kpi-num" id="kpiCA">
+                <div class="skel skel-num"></div>
+              </div>
+              <div class="kpi-label">Chiffre d'affaires (aujourd'hui)</div>
+              <div class="kpi-sub" id="kpiCAMonth">Ce mois : —</div>
+            </div>
+            <div class="kpi-card orders">
+              <div class="kpi-top">
+                <div class="kpi-icon"><i class="ti ti-shopping-cart"></i></div>
+                <div class="kpi-trend neutral" id="trendOrders">— %</div>
+              </div>
+              <div class="kpi-num" id="kpiOrders">
+                <div class="skel skel-num"></div>
+              </div>
+              <div class="kpi-label">Commandes (aujourd'hui)</div>
+              <div class="kpi-sub" id="kpiOrdersMonth">Ce mois : —</div>
+            </div>
+            <div class="kpi-card clients">
+              <div class="kpi-top">
+                <div class="kpi-icon"><i class="ti ti-users"></i></div>
+                <div class="kpi-trend neutral" id="trendClients">Nouveau</div>
+              </div>
+              <div class="kpi-num" id="kpiClients">
+                <div class="skel skel-num"></div>
+              </div>
+              <div class="kpi-label">Nouveaux clients (aujourd'hui)</div>
+              <div class="kpi-sub" id="kpiClientsTotal">Total clients : —</div>
+            </div>
+            <div class="kpi-card pending">
+              <div class="kpi-top">
+                <div class="kpi-icon"><i class="ti ti-bell"></i></div>
+                <div class="kpi-trend" id="trendPending">À traiter</div>
+              </div>
+              <div class="kpi-num" id="kpiPending">
+                <div class="skel skel-num"></div>
+              </div>
+              <div class="kpi-label">Commandes en attente</div>
+              <div class="kpi-sub">
+                <a href="commandes.html" style="color: var(--danger)"
+                  >Voir les nouvelles →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- GRAPHIQUES -->
+          <div class="charts-row">
+            <!-- CA sur la période -->
+            <div class="chart-card">
+              <div class="chart-head">
+                <div class="chart-title">Évolution du chiffre d'affaires</div>
+                <div class="chart-period-btns">
+                  <button
+                    class="period-btn active"
+                    onclick="switchPeriod(7, this)"
+                  >
+                    7j
+                  </button>
+                  <button class="period-btn" onclick="switchPeriod(30, this)">
+                    30j
+                  </button>
+                  <button class="period-btn" onclick="switchPeriod(90, this)">
+                    90j
+                  </button>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="chartCA" height="200"></canvas>
+              </div>
+            </div>
+            <!-- Distribution statuts -->
+            <div class="chart-card">
+              <div class="chart-head">
+                <div class="chart-title">Statuts des commandes</div>
+              </div>
+              <div class="chart-body">
+                <div class="donut-wrap">
+                  <canvas id="chartDonut" width="160" height="160"></canvas>
+                  <div class="donut-legend" id="donutLegend"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVITÉ RÉCENTE + ALERTES -->
+          <div class="bottom-row">
+            <!-- Dernières commandes -->
+            <div class="panel-card">
+              <div class="panel-head">
+                <div class="panel-title">
+                  <i class="ti ti-receipt"></i> Dernières commandes
+                </div>
+                <a href="commandes.html" class="panel-link"
+                  >Voir tout
+                  <i class="ti ti-arrow-right" style="font-size: 11px"></i
+                ></a>
+              </div>
+              <div class="panel-body" id="recentOrdersList">
+                <div
+                  style="padding: 20px; text-align: center; color: var(--text3)"
+                >
+                  Chargement…
+                </div>
+              </div>
+            </div>
+
+            <!-- Alertes -->
+            <div class="panel-card">
+              <div class="panel-head">
+                <div class="panel-title">
+                  <i class="ti ti-alert-triangle"></i> Alertes
+                </div>
+                <span
+                  id="alertBadge"
+                  style="
+                    background: var(--danger);
+                    color: #fff;
+                    font-size: 10px;
+                    font-weight: 800;
+                    padding: 2px 8px;
+                    border-radius: 100px;
+                    font-family: var(--font-head);
+                  "
+                  >0</span
+                >
+              </div>
+              <div class="panel-body" id="alertsList">
+                <div
+                  style="padding: 20px; text-align: center; color: var(--text3)"
+                >
+                  Chargement…
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /layout -->
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

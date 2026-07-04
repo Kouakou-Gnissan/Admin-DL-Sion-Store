@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>En attente de validation — DL Sion Store.ci</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", "DM Sans", sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 1rem;
+      }
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      }
+      .icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #fdf0ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+      }
+      .icon i {
+        font-size: 36px;
+        color: #c0392b;
+      }
+      h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        background: #c0392b;
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #96281b;
+      }
+      .btn-outline {
+        background: transparent;
+        color: #c0392b;
+        border: 2px solid #c0392b;
+      }
+      .btn-outline:hover {
+        background: #fdf0ef;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <h1>Compte en attente de validation</h1>
+      <p>
+        Votre compte a bien été créé. Un administrateur doit valider votre
+        profil avant que vous puissiez accéder à l'espace administration.
+      </p>
+      <p style="font-size: 13px; color: #888;">
+        Vous serez informé par email dès que votre compte sera activé.
+      </p>
+      <br />
+      <a href="login.html" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Retour à la connexion
+      </a>
+    </div>
+  </body>
+</html>

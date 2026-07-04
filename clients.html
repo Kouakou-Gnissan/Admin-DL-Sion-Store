@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Gestion Clients — DL Sion Store.ci Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/clients.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="logo-text">DL Sion<span>Store.ci</span></div>
+            <div class="logo-sub">Administration</div>
+          </div>
+          <button
+            class="sidebar-close"
+            id="sidebarClose"
+            onclick="closeMobileMenu()"
+          >
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Principal</div>
+          <a href="dashboard.html" class="nav-link"
+            ><i class="ti ti-dashboard"></i> Tableau de bord</a
+          >
+          <a href="commandes.html" class="nav-link"
+            ><i class="ti ti-shopping-cart"></i> Commandes</a
+          >
+          <a href="gestion-catalogue.html" class="nav-link"
+            ><i class="ti ti-packages"></i> Catalogue</a
+          >
+          <div class="nav-section">Gestion</div>
+          <a href="clients.html" class="nav-link active"
+            ><i class="ti ti-users"></i> Clients</a
+          >
+          <a href="marques.html" class="nav-link"
+            ><i class="ti ti-certificate"></i> Marques</a
+          >
+          <a href="avis.html" class="nav-link"
+            ><i class="ti ti-star"></i> Avis</a
+          >
+          <a href="comptes.html" class="nav-link"
+            ><i class="ti ti-user-shield"></i> Comptes admin</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div>
+              <div class="user-name" id="userName">Administrateur</div>
+              <div class="user-role" id="userRole">admin</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SIDEBAR OVERLAY -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeMobileMenu()"
+      ></div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <!-- TOPBAR (fixe) -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              onclick="toggleMobileMenu()"
+            >
+              <i class="ti ti-menu-2"></i>
+            </button>
+            <div class="topbar-title">
+              <i class="ti ti-users"></i> Gestion des Clients
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span class="topbar-date" style="display: none"
+              ><i class="ti ti-calendar"></i
+              ><span id="topbarDate">—</span></span
+            >
+            <button
+              class="btn btn-ghost btn-sm btn-actualiser"
+              onclick="refreshAll()"
+            >
+              <i class="ti ti-refresh"></i> Actualiser
+            </button>
+            <a href="../index.html" class="btn btn-ghost btn-sm" target="_blank"
+              ><i class="ti ti-external-link"></i> boutique</a
+            >
+          </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+          <!-- TOOLBAR -->
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="ti ti-search"></i>
+              <input
+                type="text"
+                placeholder="Rechercher par nom, téléphone ou email…"
+                id="searchClients"
+                oninput="filterClients()"
+              />
+            </div>
+            <select
+              class="filter-select"
+              id="filterSort"
+              onchange="filterClients()"
+            >
+              <option value="created_at_desc">
+                Date d'inscription (récent)
+              </option>
+              <option value="created_at_asc">
+                Date d'inscription (ancien)
+              </option>
+              <option value="nom_asc">Nom (A→Z)</option>
+              <option value="nom_desc">Nom (Z→A)</option>
+              <option value="ca_desc">CA total (élevé)</option>
+              <option value="ca_asc">CA total (faible)</option>
+              <option value="orders_desc">Nb commandes (élevé)</option>
+              <option value="orders_asc">Nb commandes (faible)</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportCSV()">
+              <i class="ti ti-download"></i> Exporter CSV
+            </button>
+            <div class="view-toggle">
+              <button
+                class="view-btn active"
+                id="viewTableBtn"
+                onclick="setView('table')"
+                title="Vue tableau"
+              >
+                <i class="ti ti-table"></i>
+              </button>
+              <button
+                class="view-btn"
+                id="viewCardsBtn"
+                onclick="setView('cards')"
+                title="Vue cartes"
+              >
+                <i class="ti ti-grid-dots"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STATS -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-users"></i></div>
+              <div>
+                <div class="stat-num" id="statTotalClients">—</div>
+                <div class="stat-label">Total clients</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-shopping-cart"></i></div>
+              <div>
+                <div class="stat-num" id="statTotalOrders">—</div>
+                <div class="stat-label">Commandes totales</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-coins"></i></div>
+              <div>
+                <div class="stat-num" id="statTotalCA">—</div>
+                <div class="stat-label">CA total</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-user-plus"></i></div>
+              <div>
+                <div class="stat-num" id="statNewClients">—</div>
+                <div class="stat-label">Nouveaux (30j)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ VUE TABLEAU ═══ -->
+          <div class="table-wrap view-container" id="tableView">
+            <div class="loading-overlay" id="loadingClients">
+              <div class="spinner"></div>
+            </div>
+            <div class="table-header">
+              <span class="table-title">Liste des clients</span>
+              <span class="table-count" id="countClients">0 client</span>
+            </div>
+            <div style="overflow-x: auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Adresse</th>
+                    <th>Commandes</th>
+                    <th>CA total</th>
+                    <th>Dernière commande</th>
+                    <th style="width: 90px; text-align: right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsBody"></tbody>
+              </table>
+            </div>
+            <div class="table-pagination">
+              <span class="page-info" id="pageInfoClients"></span>
+              <div class="page-btns" id="pageBtnsClients"></div>
+            </div>
+          </div>
+
+          <!-- ═══ VUE CARTES ═══ -->
+          <div
+            class="cards-view view-container"
+            id="cardsView"
+            style="display: none"
+          >
+            <div class="clients-grid" id="clientsGrid">
+              <div class="loading-overlay" id="loadingClientsCards">
+                <div class="spinner"></div>
+              </div>
+            </div>
+            <div class="cards-pagination">
+              <span class="page-info" id="pageInfoClientsCards"></span>
+              <div class="page-btns" id="pageBtnsClientsCards"></div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /layout -->
+
+    <!-- ══ MODAL PROFIL CLIENT ══ -->
+    <div class="modal-overlay" id="modalClient">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i class="ti ti-user"></i>
+            <span id="modalClientTitle">Profil client</span>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalClient')">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="clientId" />
+
+          <!-- INFOS CONTACT -->
+          <div class="client-profile-header" id="clientProfileHeader">
+            <div class="client-avatar-large" id="clientAvatarLarge">C</div>
+            <div class="client-info-main">
+              <div class="client-name-large" id="clientNameLarge">—</div>
+              <div class="client-contact-row">
+                <span
+                  ><i class="ti ti-phone"></i>
+                  <span id="clientPhone">—</span></span
+                >
+                <span
+                  ><i class="ti ti-mail"></i>
+                  <span id="clientEmail">—</span></span
+                >
+                <span
+                  ><i class="ti ti-map-pin"></i>
+                  <span id="clientAddress">—</span></span
+                >
+              </div>
+              <div class="client-meta">
+                <span
+                  ><i class="ti ti-calendar"></i> Inscrit le
+                  <span id="clientCreatedAt">—</span></span
+                >
+                <span
+                  ><i class="ti ti-shopping-cart"></i>
+                  <span id="clientOrderCount">0</span> commandes</span
+                >
+                <span
+                  ><i class="ti ti-coins"></i> CA total :
+                  <span id="clientTotalCA">0</span> F</span
+                >
+              </div>
+            </div>
+            <div class="client-actions">
+              <button
+                class="btn btn-success"
+                id="btnWaClient"
+                onclick="contactWhatsApp()"
+              >
+                <i class="ti ti-brand-whatsapp"></i> WhatsApp
+              </button>
+              <button class="btn btn-ghost" onclick="editClient()">
+                <i class="ti ti-pencil"></i> Modifier
+              </button>
+            </div>
+          </div>
+
+          <!-- FORMULAIRE D'ÉDITION (caché par défaut) -->
+          <div
+            class="client-edit-form"
+            id="clientEditForm"
+            style="display: none"
+          >
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label"
+                  >Nom complet <span class="req">*</span></label
+                >
+                <input type="text" class="form-control" id="editClientNom" />
+              </div>
+              <div class="form-group">
+                <label class="form-label"
+                  >Téléphone <span class="req">*</span></label
+                >
+                <input type="text" class="form-control" id="editClientPhone" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="editClientEmail" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Adresse</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="editClientAddress"
+                />
+              </div>
+            </div>
+            <div class="edit-form-actions">
+              <button class="btn btn-ghost" onclick="cancelEditClient()">
+                Annuler
+              </button>
+              <button class="btn btn-primary" onclick="saveClient()">
+                <i class="ti ti-device-floppy"></i> Enregistrer
+              </button>
+            </div>
+          </div>
+
+          <!-- STATISTIQUES -->
+          <div class="client-stats-grid">
+            <div class="stat-mini">
+              <div class="stat-mini-num" id="statMiniOrders">0</div>
+              <div class="stat-mini-label">Commandes</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-num" id="statMiniCA">0 F</div>
+              <div class="stat-mini-label">CA total</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-num" id="statMiniAvg">0 F</div>
+              <div class="stat-mini-label">Panier moyen</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-num" id="statMiniLast">—</div>
+              <div class="stat-mini-label">Dernière commande</div>
+            </div>
+          </div>
+
+          <!-- HISTORIQUE DES COMMANDES -->
+          <div class="client-orders-section">
+            <div class="section-title">
+              <i class="ti ti-receipt"></i> Historique des commandes
+            </div>
+            <div class="client-orders-list" id="clientOrdersList">
+              <div
+                style="padding: 20px; text-align: center; color: var(--text3)"
+              >
+                Chargement…
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('modalClient')">
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TOASTS ══ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/clients.js"></script>
+  </body>
+</html>
